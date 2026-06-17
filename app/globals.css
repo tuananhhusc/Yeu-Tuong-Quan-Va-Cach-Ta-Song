@@ -1,26 +1,456 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ------------------------------------------------------------------ */
+/*  Tailwind v4 Theme Configuration                                    */
+/* ------------------------------------------------------------------ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Color palette */
+  --color-parchment: #F9F8F6;
+  --color-parchment-dark: #F0EDE8;
+  --color-vatican-gold: #D4AF37;
+  --color-vatican-gold-light: #E8D48B;
+  --color-burgundy: #7C2D2D;
+  --color-burgundy-light: #9B4444;
+  --color-charcoal: #1F2937;
+  --color-charcoal-light: #374151;
+  --color-muted: #6B7280;
+  --color-muted-light: #9CA3AF;
+  --color-border: #E5E7EB;
+  --color-border-light: #F3F4F6;
+
+  /* Font families (set via next/font CSS variables) */
+  --font-lora: var(--font-lora-var), "Georgia", "Times New Roman", serif;
+  --font-cinzel: var(--font-lora-var), "Georgia", "Times New Roman", serif;
+  --font-inter: var(--font-lora-var), "Georgia", "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ------------------------------------------------------------------ */
+/*  Base Styles                                                        */
+/* ------------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-parchment);
+  color: var(--color-charcoal);
+  font-family: var(--font-lora);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(212, 175, 55, 0.25);
+  color: var(--color-charcoal);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Custom Scrollbar                                                   */
+/* ------------------------------------------------------------------ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-parchment-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.7);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.4) var(--color-parchment-dark);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Drop Cap                                                           */
+/* ------------------------------------------------------------------ */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-cinzel);
+  font-size: 4.2em;
+  line-height: 0.8;
+  padding-right: 0.12em;
+  padding-top: 0.07em;
+  color: var(--color-burgundy);
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Citation Superscripts                                              */
+/* ------------------------------------------------------------------ */
+sup.citation {
+  font-family: var(--font-inter);
+  font-size: 0.65em;
+  font-weight: 600;
+  color: var(--color-vatican-gold);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  vertical-align: super;
+  line-height: 0;
+  padding: 0 1px;
+  margin-left: 1px;
+}
+
+sup.citation:hover {
+  color: var(--color-burgundy);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Decorative Cross (used via CSS class)                              */
+/* ------------------------------------------------------------------ */
+.decorative-cross {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.decorative-cross::before,
+.decorative-cross::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to var(--direction, right),
+    transparent,
+    var(--color-vatican-gold)
+  );
+}
+
+.decorative-cross::before {
+  --direction: right;
+}
+
+.decorative-cross::after {
+  --direction: left;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Academic Table Styles                                              */
+/* ------------------------------------------------------------------ */
+.academic-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+
+.academic-table th,
+.academic-table td {
+  min-width: 120px;
+}
+
+.academic-table th:first-child,
+.academic-table td:first-child {
+  min-width: 90px;
+}
+
+.academic-table thead th {
+  background-color: var(--color-charcoal);
+  color: #ffffff;
+  font-family: var(--font-cinzel);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.875rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--color-vatican-gold);
+}
+
+.academic-table tbody td {
+  font-family: var(--font-lora);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.academic-table tbody tr:nth-child(even) {
+  background-color: rgba(249, 248, 246, 0.8);
+}
+
+.academic-table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.academic-table tbody tr:hover {
+  background-color: rgba(212, 175, 55, 0.05);
+}
+
+.academic-table tbody td:first-child {
+  font-weight: 600;
+  color: var(--color-burgundy);
+  font-family: var(--font-cinzel);
+  font-size: 0.8rem;
+}
+
+.academic-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Mobile TOC Drawer Scrollbar                                        */
+/* ------------------------------------------------------------------ */
+.toc-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.toc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.toc-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.3);
+  border-radius: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Smooth paragraph spacing for Vietnamese text                       */
+/* ------------------------------------------------------------------ */
+.content-paragraph {
+  font-family: var(--font-lora);
+  font-size: 1.125rem;
+  line-height: 1.95;
+  color: var(--color-charcoal);
+  text-align: left;
+  margin-bottom: 1.5rem;
+  word-break: break-word;
+}
+
+@media (min-width: 768px) {
+  .content-paragraph {
+    text-align: justify;
+    text-justify: inter-word;
+  }
+}
+
+.content-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Section headings                                                   */
+/* ------------------------------------------------------------------ */
+.section-heading-h2 {
+  font-family: var(--font-cinzel);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-charcoal);
+  margin-top: 4rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  line-height: 1.3;
+}
+
+.section-heading-h3 {
+  font-family: var(--font-cinzel);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-charcoal-light);
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  line-height: 1.35;
+}
+
+@media (min-width: 768px) {
+  .section-heading-h2 {
+    font-size: 2rem;
+  }
+  .section-heading-h3 {
+    font-size: 1.55rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reference highlight flash (when clicking citation)                 */
+/* ------------------------------------------------------------------ */
+@keyframes highlight-flash {
+  0% { background-color: rgba(212, 175, 55, 0.25); }
+  100% { background-color: transparent; }
+}
+
+.ref-highlight {
+  animation: highlight-flash 2s ease-out;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Citation highlight flash (when clicking "back to text")            */
+/* ------------------------------------------------------------------ */
+@keyframes citation-flash {
+  0% { color: var(--color-burgundy); transform: scale(1.6); }
+  50% { transform: scale(1.3); }
+  100% { color: var(--color-vatican-gold); transform: scale(1); }
+}
+
+sup.citation.citation-highlight {
+  animation: citation-flash 1.5s ease-out;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Dark Mode Theme Support                                            */
+/* ------------------------------------------------------------------ */
+.dark body {
+  background-color: #111827; /* Charcoal Dark */
+  color: #E5E7EB;
+}
+
+.dark .academic-table {
+  border-color: #374151;
+}
+
+.dark .academic-table thead th {
+  background-color: #000000;
+  color: #F9F8F6;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.7);
+}
+
+.dark .academic-table tbody tr:nth-child(even) {
+  background-color: rgba(31, 41, 55, 0.4);
+}
+
+.dark .academic-table tbody tr:nth-child(odd) {
+  background-color: rgba(17, 24, 39, 0.6);
+}
+
+.dark .academic-table tbody td {
+  border-color: #374151;
+  color: #E5E7EB;
+}
+
+.dark .academic-table tbody td:first-child {
+  color: var(--color-vatican-gold-light);
+}
+
+.dark .academic-table tbody tr:hover {
+  background-color: rgba(212, 175, 55, 0.1);
+}
+
+.dark .content-paragraph {
+  color: #D1D5DB;
+}
+
+.dark .section-heading-h2 {
+  color: #F9F8F6;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+}
+
+.dark .section-heading-h3 {
+  color: #E5E7EB;
+}
+
+.dark .drop-cap::first-letter {
+  color: var(--color-vatican-gold-light);
+}
+
+.dark .decorative-cross::before,
+.dark .decorative-cross::after {
+  background: linear-gradient(
+    to var(--direction, right),
+    transparent,
+    rgba(212, 175, 55, 0.5)
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Font Sizer Support                                                 */
+/* ------------------------------------------------------------------ */
+.text-sz-sm .content-paragraph { font-size: 1rem; line-height: 1.8; }
+.text-sz-md .content-paragraph { font-size: 1.125rem; line-height: 1.95; }
+.text-sz-lg .content-paragraph { font-size: 1.3rem; line-height: 2.1; }
+
+/* ------------------------------------------------------------------ */
+/*  Focus Mode                                                         */
+/* ------------------------------------------------------------------ */
+.focus-mode-active aside {
+  opacity: 0.1;
+  filter: blur(2px);
+  pointer-events: none;
+  transition: all 0.4s ease;
+}
+
+.focus-mode-active main {
+  transition: max-width 0.4s ease;
+}
+
+.pull-quote {
+  font-family: var(--font-lora);
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-burgundy);
+  text-align: center;
+  margin: 2rem auto;
+  padding: 1.25rem 0.5rem;
+  max-width: 95%;
+  position: relative;
+  border-top: 1px solid var(--color-vatican-gold);
+  border-bottom: 1px solid var(--color-vatican-gold);
+  line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+  .pull-quote {
+    font-size: 1.35rem;
+    margin: 3rem auto;
+    padding: 2rem 1rem;
+    max-width: 90%;
+    line-height: 1.8;
+  }
+}
+
+.dark .pull-quote {
+  color: var(--color-vatican-gold-light);
+}
+
+.text-sz-sm .pull-quote { font-size: 1rem; }
+.text-sz-lg .pull-quote { font-size: 1.35rem; }
+
+@media (min-width: 768px) {
+  .text-sz-sm .pull-quote { font-size: 1.15rem; }
+  .text-sz-lg .pull-quote { font-size: 1.55rem; }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Print Optimizations                                                */
+/* ------------------------------------------------------------------ */
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+    font-size: 12pt;
+  }
+  .dark body { background-color: white !important; color: black !important; }
+  
+  .academic-table { border: 1px solid black; }
+  .academic-table thead th { background-color: #f0f0f0 !important; color: black !important; border-bottom: 1px solid black !important; }
+  .academic-table tbody td { border-bottom: 1px solid #ccc !important; color: black !important; }
+  
+  .content-paragraph { color: black !important; orphans: 3; widows: 3; }
+  .section-heading-h2, .section-heading-h3 { page-break-after: avoid; color: black !important; border-bottom: 1px solid black !important; }
+  .pull-quote { color: black !important; border-top: 1px solid black !important; border-bottom: 1px solid black !important; page-break-inside: avoid; }
+  
+  /* Hide navigation UI */
+  aside, footer, .decorative-cross, .ref-highlight { display: none !important; }
+  
+  @page { margin: 2cm; }
 }
